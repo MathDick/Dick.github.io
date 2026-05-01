@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Personal academic homepage: research, preprints, teaching, and CV." />
+  <title>Your Name | Mathematics</title>
+
+  <!--
+    Academic homepage template
+    ------------------------------------------------------------
+    How to use:
+    1. Save this file as index.html.
+    2. Put your CV PDF in assets/CV.pdf.
+    3. Replace all placeholders: Your Name, email, papers, teaching, links.
+    4. Upload index.html and assets/CV.pdf to a GitHub Pages repository.
+  -->
+
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --paper: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6472;
+      --accent: #7a1f2b;
+      --accent-soft: #f1d8dc;
+      --border: #ded7cd;
+      --shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+      --max-width: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.62;
+      font-size: 18px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .site-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 15px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 42px 24px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .hero-card,
+    section {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .portrait-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .portrait {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+    }
+
+    .portrait-note {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 21px;
+      margin-top: 22px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 21px;
+      margin: 0 0 18px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    section {
+      padding: 30px 34px;
+      margin-top: 22px;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .info-list li {
+      margin-bottom: 8px;
+    }
+
+    .paper-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: papers;
+    }
+
+    .paper {
+      counter-increment: papers;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .paper:last-child {
+      border-bottom: 0;
+    }
+
+    .paper-title {
+      font-weight: 700;
+      display: inline;
+    }
+
+    .paper-title::before {
+      content: "[" counter(papers) "] ";
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .paper-meta {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      color: var(--muted);
+      background: #fafafa;
+      font-size: 14px;
+    }
+
+    .teaching-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .course {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fcfbf8;
+    }
+
+    .course-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .course-meta {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    code {
+      background: #eee8df;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 90%;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card {
+        max-width: 280px;
+      }
+
+      .teaching-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section,
+      .hero-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Your Name</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#preprints">Preprints</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <div class="hero">
+      <div class="hero-card">
+        <h1>Your Name</h1>
+        <p class="subtitle">Postdoctoral Scholar in Mathematics<br />University of Chicago</p>
+
+        <p>
+          I am interested in arithmetic geometry, automorphic forms, Shimura varieties,
+          and Galois representations. More specifically, my work concerns positivity
+          questions for automorphic vector bundles, coherent cohomology of Shimura
+          varieties, and their applications to the Langlands program.
+        </p>
+
+        <div class="buttons">
+          <a class="button primary" href="assets/CV.pdf">Download CV</a>
+          <a class="button" href="https://arxiv.org/a/your-arxiv-id.html">arXiv</a>
+          <a class="button" href="https://scholar.google.com/">Google Scholar</a>
+          <a class="button" href="mailto:your.email@uchicago.edu">Email</a>
+        </div>
+      </div>
+
+      <aside class="portrait-card">
+        <!-- Replace assets/photo.jpg with your own photo, or remove this aside entirely. -->
+        <img class="portrait" src="assets/photo.jpg" alt="Portrait of Your Name" />
+        <p class="portrait-note">Replace <code>assets/photo.jpg</code> with your photo.</p>
+      </aside>
+    </div>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I am a mathematician working in number theory and arithmetic geometry.
+        Before coming to the University of Chicago, I received my Ph.D. from
+        [University Name] under the supervision of [Advisor Name].
+      </p>
+      <ul class="info-list">
+        <li><strong>Office:</strong> Department of Mathematics, University of Chicago</li>
+        <li><strong>Email:</strong> <a href="mailto:your.email@uchicago.edu">your.email@uchicago.edu</a></li>
+        <li><strong>Research interests:</strong> Shimura varieties, automorphic forms, Galois representations, p-adic geometry</li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>
+        My research studies the geometry and cohomology of Shimura varieties and their
+        relationship with automorphic forms and Galois representations. I am especially
+        interested in how geometric positivity phenomena on special fibers interact with
+        congruences between automorphic forms and modularity lifting methods.
+      </p>
+
+      <h3>Selected themes</h3>
+      <ul>
+        <li>Automorphic vector bundles and ampleness in characteristic <em>p</em>.</li>
+        <li>Coherent cohomology of Shimura varieties and mod <em>p</em> automorphic forms.</li>
+        <li>Hilbert and unitary Shimura varieties.</li>
+        <li>Connections between geometric vanishing theorems and Galois representations.</li>
+      </ul>
+    </section>
+
+    <section id="preprints">
+      <h2>Preprints and Publications</h2>
+      <ol class="paper-list">
+        <li class="paper">
+          <span class="paper-title">Ampleness of automorphic line bundles on U(2) Shimura varieties</span>
+          <div class="paper-meta">Preprint, 2026. Replace this line with journal status if applicable.</div>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2309.00286">arXiv</a>
+            <a href="papers/ampleness-u2.pdf">PDF</a>
+            <span class="tag">Shimura varieties</span>
+            <span class="tag">Automorphic bundles</span>
+          </div>
+        </li>
+
+        <li class="paper">
+          <span class="paper-title">Title of another preprint</span>
+          <div class="paper-meta">With Coauthor Name. In preparation.</div>
+          <div class="paper-links">
+            <a href="#">PDF coming soon</a>
+            <span class="tag">Galois representations</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <div class="teaching-grid">
+        <div class="course">
+          <div class="course-title">Abstract Algebra</div>
+          <div class="course-meta">University of Chicago, Spring 2026</div>
+          <p>Topics include groups, rings, modules, field theory, and structure theorems.</p>
+        </div>
+
+        <div class="course">
+          <div class="course-title">Number Theory</div>
+          <div class="course-meta">University of Chicago, Autumn 2025</div>
+          <p>Congruences, quadratic reciprocity, arithmetic functions, and introductory algebraic number theory.</p>
+        </div>
+
+        <div class="course">
+          <div class="course-title">Linear Algebra</div>
+          <div class="course-meta">[University Name], 2024</div>
+          <p>Vector spaces, linear maps, determinants, eigenvalues, and canonical forms.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <h2>CV</h2>
+      <p>
+        A current version of my CV is available here:
+        <a href="assets/CV.pdf"><strong>CV.pdf</strong></a>.
+      </p>
+      <p>
+        To make this link work, create a folder named <code>assets</code> next to this
+        <code>index.html</code> file and put your CV there as <code>CV.pdf</code>.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        Department of Mathematics<br />
+        University of Chicago<br />
+        5734 S. University Avenue<br />
+        Chicago, IL 60637
+      </p>
+      <p>
+        Email: <a href="mailto:your.email@uchicago.edu">your.email@uchicago.edu</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Last updated: May 2026. Built as a static HTML page.
+  </footer>
+</body>
+</html>
